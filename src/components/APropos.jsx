@@ -1,21 +1,22 @@
 import { useRef, useState } from 'react'
-import { AnimatePresence, motion, useMotionValueEvent, useScroll } from 'framer-motion'
+import { AnimatePresence, motion, useMotionValueEvent, useScroll, useTransform } from 'framer-motion'
 import { site, apropos } from '../data/siteData'
 import PhotoTilt from './PhotoTilt'
 // Histoire en 3 chapitres : le texte change quand on fait défiler, la photo s'incline en même temps
 const chapitres = [
   { lab: "L'étudiante", titre: ['Étudiante', 'en DASI.'], t: [apropos[0]] },
-  { lab: 'La développeuse', titre: ['Full-stack,', "de l'interface au serveur."], t: [apropos[1]] },
+  { lab: 'La créatrice', titre: ['Je crée,', "de l'interface au serveur."], t: [apropos[1]] },
   { lab: 'La passionnée', titre: ['Passionnée', 'et motivée.'], t: [apropos[2], apropos[3]] },
 ]
 export default function APropos() {
   const ref = useRef()
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start start', 'end end'] })
+  const photoX = useTransform(scrollYProgress, [.05, .85], ['100%', '0%']) // petit écran : la photo part de la droite et va à gauche
   const [i, setI] = useState(0)
   useMotionValueEvent(scrollYProgress, 'change', (v) => setI(Math.min(2, Math.floor(v * 3))))
   const c = chapitres[i]
   return (
-    <section id="apropos" ref={ref} className="relative h-[300vh] bg-white/40">
+    <section id="apropos" ref={ref} className="relative h-[210vh] bg-white/40">
       <div className="sticky top-0 flex h-screen items-center overflow-hidden px-6 pt-20 md:px-12">
         <div className="mx-auto grid w-full max-w-7xl items-center gap-6 lg:grid-cols-[1.2fr_.8fr]">
           <div>
@@ -32,7 +33,7 @@ export default function APropos() {
               <span className="ml-3 opacity-60">DÉFILE POUR DÉPLIER ↓</span>
             </div>
           </div>
-          <div className="mx-auto w-full max-w-[200px] lg:max-w-none"><PhotoTilt src={site.photoAPropos} alt="Ella Michelle" progress={scrollYProgress} /></div>
+          <motion.div style={{ x: photoX }} className="w-[calc(100%-200px)] lg:w-full lg:!transform-none"><div className="w-[200px] lg:w-full"><PhotoTilt src={site.photoAPropos} alt="Ella Michelle" progress={scrollYProgress} /></div></motion.div>
         </div>
       </div>
     </section>

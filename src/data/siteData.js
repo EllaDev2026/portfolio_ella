@@ -2,17 +2,22 @@
 export const site = {
   nom: 'ELLA MICHELLE',
   slogan: 'Magique par le code.',
-  titre: 'DÉVELOPPEUSE FULL-STACK',
+  titre: 'ÉTUDIANTE PASSIONNÉE',
   cv: '/cv-ella.pdf',          // remplace public/cv-ella.pdf pour changer ton CV
-  musique: '/musique.mp3',     // remplace public/musique.mp3 pour changer la musique
-  nomMusique: "Musique d'Ella", // texte affiché sous « Son on » en bas à gauche
   photoAccueil: '/ella.jpg',        // photo de la page Accueil (yeux ouverts)
   photoAccueilYeux: '/ella-yeux.jpg', // les images de l'animation des yeux (fermés → ouverts)
   photoAPropos: '/ella3.jpg',       // photo de la page À propos (cadre photo)
   logo: '/logo-em.png',             // ton monogramme EM (mets ton image dans public avec ce nom)
-  // Service d'envoi du formulaire : crée un formulaire gratuit sur formspree.io
-  // et colle ici l'adresse reçue (ex : 'https://formspree.io/f/xxxxxxx')
-  formEndpoint: '',
+  // 📬 Envoi du formulaire vers ta boîte mail avec FormSubmit (gratuit, sans compte).
+  // Au tout premier message, FormSubmit t'envoie un e-mail : clique sur « Activate Form » et c'est actif.
+  formEndpoint: 'https://formsubmit.co/ajax/ellatiehi06@gmail.com',
+  // 📧 EmailJS (voir LISEZMOI-EMAILJS.md) : colle ici les 3 identifiants de ton compte emailjs.com
+  // (ou mets-les dans un fichier .env, voir .env.example). Facultatif : tant qu'ils sont vides, c'est FormSubmit qui envoie.
+  emailjs: {
+    serviceId: import.meta.env.VITE_EMAILJS_SERVICE_ID || '',
+    templateId: import.meta.env.VITE_EMAILJS_TEMPLATE_ID || '',
+    publicKey: import.meta.env.VITE_EMAILJS_PUBLIC_KEY || '',
+  },
   linkedinNom: 'Ella Tiehi',      // nom affiché pour ton LinkedIn
   email: 'ellatiehi06@gmail.com',
   telephone: '0786603157',
@@ -31,7 +36,7 @@ export const nav = [
 ]
 export const apropos = [
   "Étudiante en Licence 3 DASI (Développement d’Applications et Systèmes d’Information) à l’ESATIC.",
-  "Je me spécialise dans le développement full-stack, de l’interface utilisateur jusqu’au serveur et à la gestion des données.",
+  "J’apprends à créer des applications complètes, de l’interface utilisateur jusqu’au serveur et à la gestion des données.",
   "Je suis passionnée par le développement web et mobile, et j’aime transformer une idée en application utile.",
   "Je cherche un stage de fin de cycle où je pourrai apprendre auprès d’une équipe, tout en apportant mon sérieux et ma motivation.",
 ]
@@ -70,6 +75,26 @@ export const projets = [
       { src: '/projets/ticket-vert/impact.jpg', titre: 'Impact', legende: 'mesurer l’effet écologique de chaque ticket' },
       { src: '/projets/ticket-vert/parametres.jpg', titre: 'Paramètres', legende: 'vos données restent stockées sur votre téléphone' },
     ] },
+  { nom: 'Debout Bubu', type: 'Application de réveil',
+    description: "Un réveil qui ne s'arrête que si on gagne un mini-jeu. Bubu, un lapin tout doux, accompagne du coucher au lever, avec un agenda et des événements à ne pas manquer.",
+    techs: ['Flutter', 'Dart', 'Kotlin'], lien: 'https://debout-bubu.vercel.app',
+    couleur: '#2f6690', logo: '/projets/debout-bubu/logo.png', mot: 'Bubu',
+    ecrans: [
+      { src: '/projets/debout-bubu/accueil.jpg', titre: 'Accueil', legende: 'le prochain réveil, en un coup d’œil' },
+      { src: '/projets/debout-bubu/evenements.jpg', titre: 'Événements', legende: 'un logo pour chaque moment important' },
+      { src: '/projets/debout-bubu/agenda.jpg', titre: 'Agenda', legende: 'la journée, la semaine ou le mois' },
+      { src: '/projets/debout-bubu/maison.jpg', titre: 'Bubu', legende: 'chaque matin réussi fait gagner des carottes' },
+    ] },
+  { nom: 'Lafia', type: 'Plateforme de données de santé · Dumroo Hackathon 2026',
+    description: "Une plateforme qui nettoie des fichiers de données de santé, cache l'identité des patients et permet aux chercheurs de poser leurs questions en toute sécurité.",
+    techs: ['React', 'Node.js', 'MySQL'], lien: 'https://lafia-jet.vercel.app',
+    couleur: '#096db7', logo: '/projets/lafia/logo.png', mot: 'Lafia',
+    ecrans: [
+      { src: '/projets/lafia/bienvenue.jpg', titre: 'Bienvenue', legende: 'la santé commence par de bonnes données' },
+      { src: '/projets/lafia/tableau.jpg', titre: 'Tableau de bord', legende: 'les fichiers et les actions au même endroit' },
+      { src: '/projets/lafia/nettoyage.jpg', titre: 'Nettoyage', legende: 'chaque erreur trouvée est expliquée' },
+      { src: '/projets/lafia/resultat.jpg', titre: 'Résultat', legende: 'une réponse claire à la question posée' },
+    ] },
   { nom: 'Gestion de la prise en charge scolaire', type: 'Site web · District autonome, Yamoussoukro · 2025 – 2026',
     description: "Développement d'un site de gestion de la prise en charge scolaire.",
     techs: [], image: '/projets/prise-en-charge.png', lien: '' },
@@ -78,8 +103,14 @@ export const formation = [
   { titre: 'Licence 3 – Développement d’applications et systèmes d’information', periode: '2026 – En cours', lieu: 'ESATIC, Abidjan',
     desc: 'Formation en cours. Je recherche un stage de fin de cycle pour valider ma Licence.' },
   { titre: 'Brevet de Technicien Supérieur – Informatique, option développeur d’applications', periode: '2023 – 2025', lieu: 'PIGIER, Yamoussoukro', desc: '' },
-  { titre: 'Certification Microsoft – Word et Excel', periode: '2023', lieu: '', desc: '' },
   { titre: 'Baccalauréat série D', periode: '2022 – 2023', lieu: 'Lycée Moderne 2 de Divo', desc: '' },
+]
+export const certifications = [
+  { titre: 'The ASR Africa Achievers’ Award', periode: '11 décembre 2026', lieu: 'ASR Africa',
+    desc: 'Prix reçu en reconnaissance de mon dévouement et de mon engagement pendant le programme de mentorat ASR Africa.' },
+  { titre: 'Certificat de participation – Programme de mentorat', periode: 'Octobre – décembre 2026', lieu: 'ASR Africa et Yelenba Women in Action, à l’ESATIC',
+    desc: 'Programme de mentorat suivi avec succès, organisé pour l’ESATIC.' },
+  { titre: 'Certification Microsoft – Word et Excel', periode: '2023', lieu: '', desc: '' },
 ]
 export const experience = [
   { titre: 'Stage de validation du BTS', periode: '2025', lieu: '', desc: 'Stage effectué dans le cadre de la validation du BTS.' },

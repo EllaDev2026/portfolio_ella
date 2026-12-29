@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react'
 import { motion, useMotionValue, useReducedMotion, useScroll, useSpring, useTransform } from 'framer-motion'
 import { site } from '../data/siteData'
+import { messageFete } from '../data/fetes'
 import { goTo } from '../utils/goTo'
 import Poudre from './Poudre'
 import PhotoVague from './PhotoVague'
@@ -46,7 +47,7 @@ export default function Accueil() {
   // Distance de déplacement de la photo vers la gauche (calculée selon l'écran)
   const dx = useMotionValue(-500), dy = useMotionValue(0), fin = useMotionValue(.96)
   useEffect(() => {
-    const f = () => { const w = innerWidth, h = innerHeight, m = w < 1024; dx.set(m ? -.1 * w : -.55 * w); dy.set(m ? -.22 * h : 0); fin.set(m ? .78 : .96) }
+    const f = () => { const w = innerWidth, h = innerHeight, m = w < 1024; dx.set(!m ? -.55 * w : -(w - (w < 640 ? 208 + 2 * 24 : 288 + 2 * 40)) - .11 * (w < 640 ? 208 : 288)); dy.set(m ? -.22 * h : 0); fin.set(m ? .78 : .96) }
     f(); addEventListener('resize', f); return () => removeEventListener('resize', f)
   }, [dx, dy, fin])
   const ease = (v) => { const t = Math.min(Math.max(v / .5, 0), 1); return t * t * (3 - 2 * t) }
@@ -77,6 +78,10 @@ export default function Accueil() {
         <div className="relative mx-auto h-full max-w-7xl px-6 md:px-12">
           {/* 1) Au début : le titre à gauche */}
           <motion.div style={{ opacity: texteO, x: texteX }} className="pointer-events-none absolute left-6 right-6 top-28 lg:right-auto lg:top-1/2 lg:max-w-[54%] lg:-translate-y-1/2 md:left-12">
+            {messageFete && (
+              <motion.p initial={{ opacity: 0, scale: .8 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: D + .3, type: 'spring', stiffness: 200, damping: 14 }}
+                className="mb-4 inline-block rounded-full border border-violet/25 bg-white/80 px-5 py-2 text-sm font-semibold text-violet shadow-lg shadow-violet/15 lg:mb-6 lg:text-base"><span className="mr-2.5">{messageFete.emoji}</span>{messageFete.texte}</motion.p>
+            )}
             <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: D }} className="mb-6 flex items-center gap-3 text-xs uppercase tracking-[.25em] text-texte/80">
               <span className="h-2 w-2 rounded-full bg-violet" /> {site.nom} <span className="opacity-50">—</span> {site.titre}
             </motion.p>
@@ -86,7 +91,7 @@ export default function Accueil() {
             </h1>
           </motion.div>
           {/* 2) Quand on descend : boutons + réseaux, à droite */}
-          <div className="absolute z-20 inset-x-6 bottom-8 md:inset-x-12 lg:inset-x-auto lg:bottom-auto lg:right-12 lg:top-1/2 lg:w-[38%] lg:-translate-y-1/2">
+          <div className="absolute z-20 inset-x-6 bottom-20 md:inset-x-12 lg:inset-x-auto lg:bottom-auto lg:right-12 lg:top-1/2 lg:w-[38%] lg:-translate-y-1/2">
             <motion.div style={{ opacity: panneauO, x: panneauX, pointerEvents: clic }}>
               <h2 className="font-titre text-4xl leading-tight sm:text-5xl lg:text-6xl">Créons quelque chose <em className="text-rose">d'utile.</em></h2>
               <div className="mt-6 flex flex-wrap gap-4">
@@ -101,7 +106,7 @@ export default function Accueil() {
             </motion.div>
           </div>
           {/* La photo : à droite au début, glisse à gauche en descendant, les yeux s'ouvrent */}
-          <div className="pointer-events-none absolute z-10 left-1/2 top-[62%] w-60 -translate-x-1/2 -translate-y-1/2 sm:w-72 lg:left-auto lg:right-[8%] lg:top-1/2 lg:w-[34%] lg:max-w-md lg:translate-x-0">
+          <div className="pointer-events-none absolute z-10 right-6 top-[62%] w-52 -translate-y-1/2 sm:right-10 sm:w-72 lg:right-[8%] lg:top-1/2 lg:w-[34%] lg:max-w-md">
             <motion.div onMouseMove={bouge} onMouseLeave={quitte} initial={{ opacity: 0, scale: .85 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: D + .2, duration: 1.1 }}>
               <motion.div style={{ perspective: 1100, x, y, rotate: rot, scale: sc }} className="pointer-events-auto relative aspect-[4/5] w-full">
                 <motion.div style={{ rotateX: rotX, rotateY: rotY, transformStyle: 'preserve-3d' }} className="absolute inset-0">

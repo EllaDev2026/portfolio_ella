@@ -61,3 +61,7 @@ section { scroll-margin-top: 70px; }
 ::view-transition-new(root) { animation: cercle .9s ease-out; }
 @keyframes cercle { from { clip-path: circle(0 at var(--x) var(--y)); } to { clip-path: circle(150% at var(--x) var(--y)); } }
 @media (prefers-reduced-motion: reduce) { .ciel::after { animation: none; } }
+/* 🎄 Guirlande des fêtes : les décorations se balancent doucement */
+.ornement { transform-origin: 0 -9px; animation: balance 3.2s ease-in-out infinite alternate; }
+@keyframes balance { from { transform: rotate(-9deg); opacity: .75; } to { transform: rotate(9deg); opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .ornement { animation: none; } }

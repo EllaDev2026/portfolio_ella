@@ -3,13 +3,15 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { site } from '../data/siteData'
 import { saut } from '../utils/goTo'
 import Monogramme from './Monogramme'
-// ✨ Intro / transition « Un peu de magie »
+// ✨ Intro / transition : le mot « magie » s'écrit derrière du code
 // mode 'intro' = à l'ouverture : un fond prune profond aux lueurs violettes, le monogramme se dessine, puis le rideau se lève.
 // mode 'trans' = au clic sur le menu : un cercle prune s'ouvre là où tu as cliqué, une pluie d'étoiles jaillit, puis elle se referme.
 const CORAIL = '#8b78ff', LILAS = '#c9b5ff', PECHE = '#9fe3c8' // violet clair, lavande, menthe
 // [gauche %, haut %, taille px, couleur]
 const ETINCELLES = [[12, 22, 16, LILAS], [24, 70, 12, PECHE], [34, 30, 10, CORAIL], [66, 24, 14, PECHE], [78, 66, 18, LILAS], [88, 34, 12, CORAIL],
   [18, 48, 10, PECHE], [42, 82, 14, LILAS], [58, 76, 10, CORAIL], [72, 44, 8, LILAS], [50, 12, 12, PECHE], [92, 78, 10, PECHE], [8, 84, 14, CORAIL]]
+// lignes de code affichées en transparence derrière le mot « magie »
+const CODE = ['function creer(idee) {', '  const app = coder(idee)', '  const interface = soigner(app)', '  return tester(interface)', '}', '', 'const resultat = creer("un projet utile")', 'console.log(resultat.magie)', 'export default resultat']
 const Etoile = ({ c, className = '' }) => (
   <svg viewBox="0 0 24 24" fill={c} className={className} style={{ filter: `drop-shadow(0 0 5px ${c})` }}><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z" /></svg>
 )
@@ -80,10 +82,20 @@ export default function Rideau() {
               ))}
               <span className="absolute left-6 top-6 text-xs tracking-[.3em] text-[#c9b5ff]">{site.nom}</span>
               <button onClick={fin} className="absolute right-6 top-5 rounded-full border border-[#c9b5ff]/40 px-4 py-1.5 text-xs tracking-widest text-[#c9b5ff] transition hover:bg-[#c9b5ff] hover:text-[#20162c]">Passer l'intro ↗</button>
+              {/* du code qui s'écrit en arrière-plan, et la magie cachée derrière */}
+              <div aria-hidden="true" className="absolute inset-0 flex flex-col items-center justify-center overflow-hidden font-mono text-[11px] leading-6 text-[#c9b5ff] md:text-sm md:leading-7">
+                {CODE.map((l, i) => (
+                  <motion.p key={i} initial={{ opacity: 0, x: -16 }} animate={{ opacity: [0, .35, .22] }} transition={{ delay: .3 + i * .12, duration: .9 }} className="w-[min(92vw,640px)] whitespace-pre">{l}</motion.p>
+                ))}
+              </div>
               <div className="relative flex flex-col items-center">
-                <Monogramme anime delai={.2} couleur="#d7cbff" etoile="#9fe3c8" className="h-32 w-32 md:h-44 md:w-44" />
-                <p className="mt-6 font-titre text-4xl sm:text-6xl md:text-7xl"><Lettres t="Un peu " d={1.1} /><em className="text-[#c9b5ff]"><Lettres t="de magie." d={1.5} /></em></p>
-                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2 }} className="mt-4 text-[10px] tracking-[.3em] text-[#f3ebff]/70 md:text-xs">PRÉPARATION DE L'UNIVERS…</motion.p>
+                <Monogramme anime delai={.2} couleur="#d7cbff" etoile="#9fe3c8" className="h-28 w-28 md:h-36 md:w-36" />
+                <p className="mt-6 font-titre text-5xl sm:text-7xl md:text-8xl" aria-label="magie">
+                  <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 1 }} className="font-mono text-[#8b78ff]">{'<'}</motion.span>
+                  <em className="text-[#f3ebff]"><Lettres t="magie" d={1.3} /></em>
+                  <motion.span initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2 }} className="font-mono text-[#8b78ff]">{' />'}</motion.span>
+                </p>
+                <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 2.2 }} className="mt-4 text-[10px] tracking-[.3em] text-[#f3ebff]/70 md:text-xs">COMPILATION EN COURS…</motion.p>
               </div>
               <span className="absolute bottom-8 right-6 font-titre text-2xl tabular-nums text-[#c9b5ff] md:right-12"><Compteur /></span>
               <motion.span initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 2.9, ease: 'linear' }} className="absolute inset-x-0 bottom-0 h-1 origin-left bg-[#8b78ff]" />

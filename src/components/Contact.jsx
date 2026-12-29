@@ -13,18 +13,32 @@ const reseaux = [
 ].filter((r) => r.url) // un réseau sans lien n'est pas affiché
 const champ = 'w-full rounded-2xl border border-violet/20 bg-white/80 px-5 py-3.5 outline-none transition focus:border-violet focus:ring-4 focus:ring-violet/15'
 export default function Contact() {
-  const [etat, setEtat] = useState(null) // null | envoi | ok | erreur | nonconfigure
+  const [etat, setEtat] = useState(null) // null | envoi | ok | erreur
+  const [secours, setSecours] = useState(null) // liens WhatsApp / e-mail déjà remplis si l'envoi échoue
   const envoyer = async (e) => {
     e.preventDefault()
-    if (!site.formEndpoint) return setEtat('nonconfigure')
-    setEtat('envoi')
+    const { serviceId, templateId, publicKey } = site.emailjs
+    const f = e.target, d = Object.fromEntries(new FormData(f))
+    if (d._honey) return // champ invisible : seul un robot le remplit
+    setEtat('envoi'); setSecours(null)
+    const poster = (url, corps) => fetch(url, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(corps) })
+    let ok = false
     try {
-      const r = await fetch(site.formEndpoint, { method: 'POST', body: new FormData(e.target), headers: { Accept: 'application/json' } })
-      if (r.ok) { setEtat('ok'); e.target.reset() } else setEtat('erreur')
-    } catch { setEtat('erreur') }
+      if (serviceId && templateId && publicKey) {
+        ok = (await poster('https://api.emailjs.com/api/v1.0/email/send', { service_id: serviceId, template_id: templateId, user_id: publicKey,
+          template_params: { from_name: d.nom, from_email: d.email, subject: d.objet, message: d.message, reply_to: d.email } })).ok
+      } else {
+        const r = await poster(site.formEndpoint, { Nom: d.nom, email: d.email, Objet: d.objet, Message: d.message, _subject: `Portfolio : ${d.objet}`, _replyto: d.email, _template: 'table' })
+        // FormSubmit répond « success: false » tant que le formulaire n'est pas activé : on ne dit « envoyé » que si c'est vrai
+        ok = r.ok && String((await r.json()).success) === 'true'
+      }
+    } catch { ok = false }
+    if (ok) { setEtat('ok'); f.reset(); return }
+    const texte = `Bonjour Ella, je suis ${d.nom} (${d.email}).\n${d.objet}\n\n${d.message}`
+    setSecours({ whatsapp: `${site.liens.whatsapp}?text=${encodeURIComponent(texte)}`, mail: `mailto:${site.email}?subject=${encodeURIComponent(d.objet)}&body=${encodeURIComponent(texte)}` })
+    setEtat('erreur')
   }
-  const msg = { envoi: 'Envoi en cours…', ok: 'Message envoyé, merci !', erreur: "L'envoi a échoué. Écris-moi directement par e-mail.",
-    nonconfigure: `Le formulaire n'est pas encore relié à un service d'envoi. Écris-moi à ${site.email}.` }[etat]
+  const msg = { envoi: 'Envoi en cours…', ok: 'Message envoyé, merci !', erreur: "Le message n'est pas parti. Envoie-le en un clic, il est déjà écrit :" }[etat]
   return (
     <section id="contact" className="bg-white/40 px-6 pb-10 pt-24 md:px-12">
       <div className="mx-auto grid max-w-7xl gap-14 lg:grid-cols-2">
@@ -53,11 +67,18 @@ export default function Contact() {
             <input name="email" type="email" required placeholder="Ton adresse e-mail" className={champ} />
             <input name="objet" required placeholder="Objet" className={champ} />
             <textarea name="message" required rows="5" placeholder="Ton message" className={champ} />
+            <input name="_honey" tabIndex="-1" autoComplete="off" aria-hidden="true" className="hidden" />
             <motion.button whileHover={{ scale: 1.03 }} whileTap={{ scale: .97 }} disabled={etat === 'envoi'}
               className="group flex items-center gap-3 rounded-full bg-violet px-9 py-3.5 text-white shadow-lg shadow-violet/30">
               Envoyer <span className="transition-transform duration-300 group-hover:translate-x-2">→</span>
             </motion.button>
             {msg && <p role="status" className="text-sm text-violet">{msg}</p>}
+            {secours && (
+              <div className="flex flex-wrap gap-3 text-sm">
+                <a href={secours.whatsapp} target="_blank" rel="noreferrer" className="rounded-full bg-[#128c4b] px-5 py-2.5 !text-white">Envoyer par WhatsApp</a>
+                <a href={secours.mail} className="rounded-full border border-violet/40 px-5 py-2.5 text-violet">Envoyer par e-mail</a>
+              </div>
+            )}
           </form>
         </Reveal>
       </div>

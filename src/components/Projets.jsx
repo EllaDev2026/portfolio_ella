@@ -18,6 +18,9 @@ function Segment({ p, i, n, couleur }) {
   )
 }
 
+// ⚡ Vitesse du défilement des applications : plus le nombre est petit, plus les écrans passent vite.
+const VITESSE = 11
+
 // 🎞️ Vitrine : la section reste fixe, et en défilant chaque écran du téléphone passe au premier plan.
 // Cliquer sur un écran ouvre le site du projet.
 function Vitrine({ pr }) {
@@ -31,7 +34,7 @@ function Vitrine({ pr }) {
   const mot = useTransform(p, [0, 1], ['8%', '-8%'])
   const e = pr.ecrans[idx]
   return (
-    <div ref={ref} style={{ height: `${n * 90 + 70}vh` }} className="relative">
+    <div ref={ref} style={{ height: `${n * VITESSE + 100}vh` }} className="relative">
       <div className="sticky top-0 flex h-screen items-center px-3 pb-4 pt-20 md:px-8">
         <div className="relative flex h-full w-full overflow-hidden rounded-[2rem] border border-violet/10"
           style={{ background: `linear-gradient(135deg, ${pr.couleur}26, ${pr.couleur}0d 60%, transparent)` }}>
@@ -51,7 +54,7 @@ function Vitrine({ pr }) {
               <h3 className="mt-3 font-titre text-4xl text-violet md:mt-5 md:text-7xl">{pr.nom}</h3>
               <div className="mt-2 min-h-[3.5rem] md:mt-5 md:min-h-[4.5rem]">
                 <AnimatePresence mode="wait">
-                  <motion.p key={idx} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18 }} transition={{ duration: 0.35 }}
+                  <motion.p key={idx} initial={{ opacity: 0, y: 18 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -18 }} transition={{ duration: 0.18 }}
                     className="text-base text-texte md:text-xl"><b>{e.titre}</b> : {e.legende}</motion.p>
                 </AnimatePresence>
               </div>
@@ -72,11 +75,11 @@ function Vitrine({ pr }) {
                 const d = i - c, actif = i === idx
                 return (
                   <motion.div key={s.src} custom={d} style={{ zIndex: actif ? 20 : 10 - Math.round(Math.abs(d)) }}
-                    variants={{ cache: (k) => ({ opacity: 0, y: 160, rotate: k * 16 }), montre: { opacity: 1, y: 0, rotate: 0, transition: { delay: i * 0.12, duration: 0.9, ease: [0.22, 1, 0.36, 1] } } }}
+                    variants={{ cache: (k) => ({ opacity: 0, y: 160, rotate: k * 16 }), montre: { opacity: 1, y: 0, rotate: 0, transition: { delay: i * 0.07, duration: 0.6, ease: [0.22, 1, 0.36, 1] } } }}
                     className={i ? '-ml-[5vw] md:-ml-[1.5vw]' : ''}>
                     <motion.a href={pr.lien} target="_blank" rel="noreferrer" aria-label={`Ouvrir ${pr.nom} : écran ${s.titre}`}
                       animate={actif ? { y: -18, scale: 1.1, rotate: 0, opacity: 1 } : { y: Math.abs(d) * 10, scale: 1, rotate: d * 4, opacity: 0.8 }}
-                      whileHover={{ y: -28, scale: 1.14, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 150, damping: 18 }}
+                      whileHover={{ y: -28, scale: 1.14, rotate: 0, opacity: 1 }} transition={{ type: 'spring', stiffness: 260, damping: 24 }}
                       className="block aspect-[9/20] h-[min(40vh,56vw)] overflow-hidden rounded-[1.4rem] border-[5px] border-neutral-900 bg-neutral-900 shadow-2xl md:h-[min(60vh,28vw)] md:rounded-[1.8rem]"
                       style={{ boxShadow: actif ? `0 25px 60px ${pr.couleur}66` : '0 15px 35px rgba(0,0,0,.25)' }}>
                       <img src={s.src} alt={`Écran ${s.titre} de ${pr.nom}`} loading="lazy" className="h-full w-full object-cover" />
