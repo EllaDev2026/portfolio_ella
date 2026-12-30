@@ -20,13 +20,13 @@ export const site = {
   },
   linkedinNom: 'Ella Tiehi',      // nom affiché pour ton LinkedIn
   email: 'ellatiehi06@gmail.com',
-  telephone: '0786603157',
+  telephone: '0788603157',
   liens: {
     github: 'https://github.com/EllaDev2026', // vérifie que c'est bien ton pseudo
     // ⚠️ Lien provisoire : il ouvre une recherche « Ella Tiehi » sur LinkedIn.
     // Pour aller DIRECTEMENT sur ton profil : ouvre ton profil LinkedIn, copie l'adresse dans la barre du navigateur et colle-la ici.
     linkedin: 'https://www.linkedin.com/search/results/people/?keywords=Ella%20Tiehi',
-    whatsapp: 'https://wa.me/2250786603157',
+    whatsapp: 'https://wa.me/2250788603157',
   },
 }
 export const nav = [
